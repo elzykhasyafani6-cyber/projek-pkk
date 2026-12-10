@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Pengguna</title>
+    <link rel="stylesheet" href="pkk.css?v=20261207">
+</head>
+<body>
+<header class="navbar">
+    <div class="brand">
+        ⚗️ Quiz Kimiaku
+    </div>
+    <div>
+        <span id="userName"></span>
+        <button onclick="logout()" class="logout-btn">
+            Logout
+        </button>
+    </div>
+</header>
+<main class="dashboard">
+    <h1>Dashboard Pengguna</h1>
+    <p>
+        Selamat datang, <b id="welcomeName"></b> 👋
+    </p>
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">📝</div>
+            <h3>Jumlah Soal</h3>
+            <strong id="totalQuestions">0</strong>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <h3>Nilai Terbaik</h3>
+            <strong id="bestScore">0</strong>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <h3>Quiz Selesai</h3>
+            <strong id="quizCount">0</strong>
+        </div>
+    </div>
+    <div class="content-card">
+        <h2>Mulai Quiz Kimia</h2>
+        <p>
+            Kerjakan soal kimia dan dapatkan nilai terbaikmu
+        </p>
+        <button onclick="startQuiz()" class="btn">
+            🚀 Mulai Quiz
+        </button>
+    </div>
+    <div class="content-card">
+        <h2>Riwayat Nilai</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nilai</th>
+                    <th>Benar</th>
+                    <th>Tanggal</th>
+                </tr>
+            </thead>
+            <tbody id="historyTable"></tbody>
+        </table>
+    </div>
+</main>
+<script src="pkk1.js?v=20261207"></script>
+<script src="dashboard.js?v=20261207"></script>
+</body>
+</html>

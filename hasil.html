@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Hasil Quiz</title>
+    <link rel="stylesheet" href="pkk.css?v=20261207">
+</head>
+<body>
+<div class="result-container">
+    <div class="result-card">
+        <div class="trophy">🏆</div>
+        <h1>Quiz Selesai!</h1>
+        <p>Berikut hasil quiz kamu:</p>
+        <div class="final-score">
+            <span id="finalScore">
+                0
+            </span>
+            <small>/ 100</small>
+        </div>
+        <div class="result-info">
+            <div>
+                <b id="correctAnswer">0</b>
+                <span>Jawaban Benar</span>
+            </div>
+
+            <div>
+                <b id="wrongAnswer">0</b>
+                <span>Jawaban Salah</span>
+            </div>
+        </div>
+        <h3 id="resultMessage">
+            Bagus!!
+        </h3>
+        <button onclick="location.href='dashboard.html'"
+                class="btn">
+            Kembali ke Dashboard
+        </button>
+        <button onclick="location.href='quiz.html'"
+                class="btn secondary">
+             Coba Lagi
+        </button>
+    </div>
+</div>
+<script src="pkk1.js?v=20261207"></script>
+<script src="hasil.js?v=20261207"></script>
+</body>
+</html>

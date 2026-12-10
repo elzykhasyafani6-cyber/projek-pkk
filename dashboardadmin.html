@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Admin - Quiz Kimia</title>
+    <link rel="stylesheet" href="pkk.css?v=20261207">
+</head>
+<body>
+<header class="navbar">
+    <div class="brand">
+        ⚗️ Quiz Kimia Admin
+    </div>
+    <button onclick="logout()"
+            class="logout-btn">
+        Logout
+    </button>
+</header>
+<main class="dashboard">
+    <h1>Dashboard Admin</h1>
+    <p>Kelola sistem Quiz Kimia</p>
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">
+                👥
+            </div>
+            <h3>Total Pengguna</h3>
+            <strong id="totalUsers">
+                0
+            </strong>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                📝
+            </div>
+            <h3>Total Soal</h3>
+            <strong id="totalQuestions">
+                0
+            </strong>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                📊
+            </div>
+            <h3>Total Quiz</h3>
+            <strong id="totalResults">
+                0
+            </strong>
+        </div>
+    </div>
+    <!-- rekap nilai siswa -->
+    <div class="content-card">
+        <div class="card-head">
+            <div>
+                <h2>Rekap Nilai Siswa</h2>
+                <p>Ringkasan nilai kuis semua siswa, dikelompokkan per kelas.</p>
+            </div>
+            <span class="card-note">Diperbarui saat halaman dibuka</span>
+        </div>
+        <div class="recap-stats" id="recapStats"></div>
+        <h3 class="section-title">Ringkasan per Kelas</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kelas</th>
+                        <th>Siswa</th>
+                        <th>Sudah Kuis</th>
+                        <th>Rata-rata</th>
+                        <th>Tertinggi</th>
+                        <th>Pengerjaan</th>
+                    </tr>
+                </thead>
+                <tbody id="classSummaryTable"></tbody>
+            </table>
+        </div>
+        <div class="recap-toolbar">
+            <h3 class="section-title">Semua Siswa</h3>
+            <div class="recap-controls">
+                <input type="search" id="recapSearch" placeholder="Cari nama atau username...">
+                <select id="recapClassFilter">
+                    <option value="">Semua kelas</option>
+                </select>
+                <select id="recapSort">
+                    <option value="best_desc">Urutkan: Nilai tertinggi</option>
+                    <option value="latest_desc">Nilai terakhir</option>
+                    <option value="kelas">Kelas</option>
+                    <option value="name_asc">Nama A-Z</option>
+                    <option value="quiz_desc">Paling banyak kuis</option>
+                </select>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kelas</th>
+                        <th>Siswa</th>
+                        <th>Username</th>
+                        <th>Quiz</th>
+                        <th>Terbaik</th>
+                        <th>Terakhir</th>
+                    </tr>
+                </thead>
+                <tbody id="studentRecapTable"></tbody>
+            </table>
+        </div>
+    </div>
+    <!-- tambah soal -->
+    <div class="content-card">
+        <h2>Tambah Soal</h2>
+        <form id="questionForm">
+            <label>Pertanyaan</label>
+            <textarea id="questionInput"
+                      placeholder="Masukkan pertanyaan..."
+                      required></textarea>
+            <label>Pilihan A</label>
+            <input id="answerA"
+                   required>
+            <label>Pilihan B</label>
+            <input id="answerB"
+                   required>
+            <label>Pilihan C</label>
+            <input id="answerC"
+                   required>
+            <label>Pilihan D</label>
+            <input id="answerD"
+                   required>
+            <label>Jawaban Benar</label>
+            <select id="correctAnswer">
+                <option value="0">A</option>
+                <option value="1">B</option>
+                <option value="2">C</option>
+                <option value="3">D</option>
+            </select>
+            <button class="btn"
+                    type="submit">
+                + Tambah Soal
+            </button>
+        </form>
+    </div>
+    <!-- daftar soal -->
+    <div class="content-card">
+        <h2>Daftar Soal</h2>
+        <div id="questionList"></div>
+    </div>
+    <!-- daftar akun pengguna -->
+    <div class="content-card">
+        <h2>Daftar Akun</h2>
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Username</th>
+                    <th>Kelas</th>
+                    <th>Role</th>
+                    <th>Quiz</th>
+                    <th>Nilai Terbaik</th>
+                    <th>Terdaftar</th>
+                </tr>
+            </thead>
+            <tbody id="userTable"></tbody>
+        </table>
+        </div>
+    </div>
+    <!-- riwayat login -->
+    <div class="content-card">
+        <h2>Riwayat Login</h2>
+        <p style="font-size: 13px; color: #666; margin-top: -8px;">
+            50 percobaan login terakhir (berhasil dan gagal).
+        </p>
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Waktu</th>
+                    <th>Username</th>
+                    <th>Status</th>
+                    <th>IP</th>
+                </tr>
+            </thead>
+            <tbody id="loginLogTable"></tbody>
+        </table>
+        </div>
+    </div>
+    <!-- hasil penggunaa -->
+    <div class="content-card">
+        <h2>Hasil Quiz Pengguna</h2>
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Pengguna</th>
+                    <th>Kelas</th>
+                    <th>Nilai</th>
+                    <th>Benar</th>
+                    <th>Tanggal</th>
+                </tr>
+            </thead>
+            <tbody id="resultTable"></tbody>
+        </table>
+        </div>
+    </div>
+</main>
+<script src="pkk1.js?v=20261207"></script>
+<script src="dashboardadmin.js?v=20261207"></script>
+</body>
+</html>
